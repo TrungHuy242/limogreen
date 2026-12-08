@@ -1,47 +1,56 @@
 # LimoGreen
 
-Landing page cho dịch vụ xe điện VinFast VF8 tuyến **Đà Nẵng – Huế – Quảng Trị** (và ngược lại). Hotline / Zalo: **0933 737 474**.
-
-Bản đang chạy: https://limogreen.vercel.app
+Website và trang quản trị cho dịch vụ xe điện VinFast VF8 chạy ghép **Đà Nẵng – Huế – Quảng Trị** (và ngược lại). Hotline / Zalo: **0933 737 474**.
 
 ## Công nghệ
 
-- Next.js 16 (App Router), React 19, TypeScript
-- Tailwind CSS v4 (màu và animation khai báo trong `src/app/globals.css`)
-- lucide-react cho icon
-- Deploy trên Vercel
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
+- Cơ sở dữ liệu SQLite, dùng Drizzle ORM với `better-sqlite3`.
+- Đăng nhập admin bằng cookie ký `jose`, mật khẩu băm bằng `bcryptjs`.
+- Ảnh tải lên được xử lý bằng `sharp` (thu nhỏ, chuyển sang webp).
+- Chạy trên VPS: Node + systemd + Nginx. Xem [docs/DEPLOY-VPS.md](docs/DEPLOY-VPS.md).
 
-## Chạy thử trên máy
+## Chạy trên máy
 
 ```bash
 npm install
+cp .env.example .env.local      # điền SESSION_SECRET (openssl rand -base64 32), xóa các dòng DATABASE_FILE/UPLOAD_DIR
+npm run db:migrate
+npm run db:seed
+npm run admin:create -- ban@gmail.com "Tên" "mat-khau-it-nhat-8-ky-tu"
 npm run dev
 ```
 
-Mở http://localhost:3000.
+- Trang web: http://localhost:3000
+- Trang quản trị: http://localhost:3000/admin
+- Khi chạy trên máy, dữ liệu nằm ở `data/limogreen.db` và ảnh nằm ở `uploads/`. Cả hai thư mục không được đưa lên git.
 
-Các lệnh khác: `npm run build`, `npm run start`, `npm run lint`.
+## Trang quản trị làm được gì
+
+- **Đặt xe:** xem yêu cầu khách gửi từ form trên web, bấm gọi lại, đổi trạng thái.
+- **Giá & tuyến**, **Điểm đón:** chỉnh nội dung mục Giá vé và mục Một chuyến đi.
+- **Đánh giá:** thêm đánh giá thật của khách, có thể kèm ảnh, bật/tắt hiển thị.
+- **Ảnh & video:** video nền phần đầu trang, ảnh cho từng chặng, ảnh bên trong xe, bộ sưu tập.
+- **TikTok:** dán link video, kèm tiêu đề và ảnh bìa nếu muốn.
+- **Hỏi đáp**, **Cài đặt** (số điện thoại, Zalo, Facebook, TikTok, chữ đầu trang), **Đổi mật khẩu**.
 
 ## Cấu trúc
 
 ```
 src/
-  app/
-    layout.tsx            # metadata SEO, JSON-LD, Facebook Pixel
-    page.tsx              # ghép các section
-    robots.ts, sitemap.ts # robots.txt và sitemap.xml
-    icon.png, apple-icon.png, opengraph-image.png
-  components/
-    sections/             # Header, Hero, Features, Route, Footer, nút nổi Gọi/Zalo
-    scripts/FacebookPixel.tsx
-  lib/seo.ts              # SITE_URL và schema LocalBusiness
-public/images/            # logo, ảnh xe, QR Zalo
+  app/(site)/        trang chủ + action form đặt xe
+  app/admin/         trang quản trị (login, (panel)/…, actions.ts)
+  app/uploads/       phục vụ ảnh tải lên khi dev (trên VPS do Nginx phục vụ)
+  components/site/   các phần của trang chủ
+  components/admin/  form, menu dùng cho admin
+  db/                schema + kết nối SQLite
+  lib/               session, dal (kiểm tra quyền), data, uploads, tiktok, seo…
+  proxy.ts           chặn sớm /admin khi chưa đăng nhập
+drizzle/             migration SQL
+scripts/             migrate, seed, create-admin
+deploy/              systemd, nginx, script cập nhật và sao lưu
 ```
 
-## Cấu hình
+## Đổi cơ sở dữ liệu
 
-| Việc cần làm | Ở đâu |
-| --- | --- |
-| Bật Facebook Pixel | Thêm biến môi trường `NEXT_PUBLIC_FB_PIXEL_ID` trên Vercel (Settings → Environment Variables), rồi redeploy. Chưa có biến này thì Pixel không được tải. |
-| Đổi sang tên miền riêng | Sửa `SITE_URL` trong `src/lib/seo.ts`. |
-| Đổi số điện thoại / Zalo | Tìm `0933737474` trong `src/components/sections` và `src/lib/seo.ts`. |
+Sửa `src/db/schema.ts`, rồi chạy `npm run db:generate` để tạo migration mới và `npm run db:migrate` để áp dụng.

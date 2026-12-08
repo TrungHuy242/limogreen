@@ -1,0 +1,20 @@
+# systemd: chạy web LimoGreen như một dịch vụ, tự khởi động lại khi lỗi hoặc khi VPS reboot.
+# Cài: sudo cp deploy/limogreen.service /etc/systemd/system/ && sudo systemctl enable --now limogreen
+[Unit]
+Description=LimoGreen website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=limogreen
+WorkingDirectory=/opt/limogreen/.next/standalone
+EnvironmentFile=/etc/limogreen.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

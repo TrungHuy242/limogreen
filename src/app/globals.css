@@ -1,47 +1,86 @@
 @import "tailwindcss";
 
+/* Hallmark · macrostructure: Narrative Workflow (một chuyến đi) · tone: night-drive premium · anchor hue: forest-green 155
+ * theme: custom (vibe: "đêm xanh, đèn xe xanh chanh, đường dài miền Trung") · paper oklch(97% 0.012 150) · accent oklch(91% 0.17 125)
+ * type: Be Vietnam Pro (display 800 + body 400) · nav: N1b sticky · footer: Ft5 statement
+ */
 @theme {
-  /* Hệ màu Light Mode chiết xuất từ Poster */
-  --color-paper: oklch(99% 0 0); /* Trắng tinh khiết */
-  --color-paper-2: oklch(97% 0.01 140); /* Xám ngà xanh */
-  --color-ink: oklch(25% 0.02 140); /* Xám đen đậm (gần đen) */
-  --color-ink-muted: oklch(50% 0.02 140); /* Xám vừa */
-  
-  --color-accent: oklch(35% 0.1 140); /* Xanh lục đậm chuẩn từ poster */
-  --color-accent-light: oklch(75% 0.2 142); /* Xanh lá tươi */
-  --color-accent-glow: oklch(45% 0.15 140 / 0.1); 
-  
-  --color-rule: oklch(92% 0.01 140); /* Xám viền mỏng */
-  
-  --font-display: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --color-night: oklch(20% 0.04 160); /* nền tối chính */
+  --color-night-2: oklch(26% 0.05 158); /* bề mặt nổi trên nền tối */
+  --color-night-line: oklch(34% 0.05 158); /* viền trên nền tối */
+  --color-lime: oklch(91% 0.17 125); /* điểm nhấn: đèn xe */
+  --color-lime-strong: oklch(94% 0.15 125);
+  --color-leaf: oklch(46% 0.12 150); /* xanh logo, nút trên nền sáng */
+  --color-mist: oklch(97% 0.012 150); /* nền sáng */
+  --color-mist-2: oklch(93% 0.02 150);
+  --color-ink: oklch(22% 0.03 160);
+  --color-ink-muted: oklch(42% 0.03 160);
+  --color-on-night: oklch(97% 0.01 150);
+  --color-on-night-muted: oklch(81% 0.03 155);
+  --color-rule: oklch(89% 0.015 150);
 
-  /* Xe lơ lửng nhẹ ở Hero */
-  --animate-float-car: float-car 6s ease-in-out infinite;
-  @keyframes float-car {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
-    background-color: var(--color-paper);
+    background-color: var(--color-mist);
     color: var(--color-ink);
-    font-family: var(--font-body);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Glass hiệu ứng nhẹ cho nền sáng */
-@utility glass-pill {
-  background: color-mix(in oklch, var(--color-paper) 85%, transparent);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  border: 1px solid var(--color-rule);
+/* Dòng thời gian "Một chuyến đi": chấm mốc sáng dần khi cuộn tới (trình duyệt hỗ trợ view-timeline). */
+@supports (animation-timeline: view()) {
+  .leg-dot {
+    animation: leg-light linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+  .leg-media {
+    animation: leg-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+@keyframes leg-light {
+  from {
+    background-color: var(--color-night-line);
+    transform: scale(0.7);
+  }
+  to {
+    background-color: var(--color-lime);
+    transform: scale(1);
+  }
+}
+@keyframes leg-reveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leg-dot,
+  .leg-media {
+    animation: none;
+  }
 }
