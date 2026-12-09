@@ -8,13 +8,13 @@ export function buildLocalBusinessSchema(settings: SiteSettings) {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "LimoGreen – Xe Điện Cao Cấp",
+    name: "LimoGreen – Xe điện 7 chỗ",
     url: SITE_URL,
     image: `${SITE_URL}/opengraph-image.png`,
     logo: `${SITE_URL}/images/LogoNoBakground.png`,
     telephone: "+84" + settings.phone.replace(/^0/, ""),
     description:
-      "Dịch vụ xe điện VinFast VF8 tuyến Đà Nẵng – Huế – Quảng Trị và ngược lại. Xe ghép chạy 24/24, đưa đón tận nơi.",
+      "Dịch vụ xe điện 7 chỗ VinFast Limo Green tuyến Đà Nẵng – Huế – Quảng Trị và ngược lại. Xe ghép chạy 24/24, đưa đón tận nơi.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Đà Nẵng",

@@ -1,6 +1,6 @@
 # LimoGreen
 
-Website và trang quản trị cho dịch vụ xe điện VinFast VF8 chạy ghép **Đà Nẵng – Huế – Quảng Trị** (và ngược lại). Hotline / Zalo: **0933 737 474**.
+Website và trang quản trị cho dịch vụ xe điện 7 chỗ VinFast Limo Green chạy ghép **Đà Nẵng – Huế – Quảng Trị** (và ngược lại). Hotline / Zalo: **0933 737 474**.
 
 ## Công nghệ
 

@@ -76,7 +76,15 @@ UPLOAD_DIR=/var/lib/limogreen/uploads
 NEXT_PUBLIC_FB_PIXEL_ID=
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
+GEMINI_API_KEY=
+GOOGLE_CLIENT_EMAIL=
+GOOGLE_PRIVATE_KEY=
+GOOGLE_SHEET_ID=
+ZALO_WEBHOOK_URL=
 ```
+
+Năm dòng cuối dành cho phần gửi yêu cầu đặt xe ra ngoài: Gemini chuẩn hóa thông tin khách, Google Sheet và webhook Zalo. Chép đúng giá trị từ file `.env.local` trên máy của bạn. Để trống thì yêu cầu đặt xe vẫn được lưu bình thường trong trang admin. `GOOGLE_PRIVATE_KEY` để trong dấu ngoặc kép, giữ nguyên các ký tự `
+`.
 
 Tạo chuỗi ngẫu nhiên cho `SESSION_SECRET`:
 

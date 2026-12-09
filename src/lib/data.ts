@@ -37,12 +37,7 @@ export function getSiteData() {
     media: {
       heroVideo: bySlot("hero_video")[0] ?? null,
       heroPoster: bySlot("hero_poster")[0] ?? null,
-      legs: {
-        danang: bySlot("leg_danang")[0] ?? null,
-        haivan: bySlot("leg_haivan")[0] ?? null,
-        hue: bySlot("leg_hue")[0] ?? null,
-        quangtri: bySlot("leg_quangtri")[0] ?? null,
-      },
+      routePhoto: bySlot("route_photo")[0] ?? null,
       interior: bySlot("interior")[0] ?? null,
       gallery: bySlot("gallery"),
     },

@@ -23,9 +23,9 @@ if (db.select().from(routes).all().length === 0) {
 if (db.select().from(stops).all().length === 0) {
   db.insert(stops)
     .values([
-      { city: "Đà Nẵng", areas: "Sân bay, bến xe, nội thành, Liên Chiểu", sortOrder: 1 },
-      { city: "Huế", areas: "Phú Lộc, Phú Bài, trung tâm TP Huế", sortOrder: 2 },
-      { city: "Quảng Trị", areas: "Hải Lăng, TX Quảng Trị, TP Đông Hà, Khe Sanh", sortOrder: 3 },
+      { city: "Đà Nẵng", areas: "Sân bay quốc tế, Bến xe trung tâm, Nội thành, Liên Chiểu", sortOrder: 1 },
+      { city: "Huế", areas: "Phú Lộc, Sân bay Phú Bài, Trung tâm TP Huế", sortOrder: 2 },
+      { city: "Quảng Trị", areas: "Hải Lăng, TX Quảng Trị, TP Đông Hà, Khe Sanh và lân cận", sortOrder: 3 },
     ])
     .run();
 }

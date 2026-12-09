@@ -33,7 +33,7 @@ export default async function MediaPage() {
             <input name="file" type="file" required accept="image/jpeg,image/png,image/webp,video/mp4" className="block w-full text-sm" />
           </Field>
           <Field label="Mô tả ngắn (cho người khiếm thị và Google)">
-            <input name="alt" placeholder="vd Ghế sau xe VF8 rộng rãi" className={inputClass} />
+            <input name="alt" placeholder="vd Hàng ghế sau xe Limo Green rộng rãi" className={inputClass} />
           </Field>
           <Field label="Thứ tự">
             <input name="sortOrder" type="number" defaultValue={0} className={inputClass} />

@@ -1,0 +1,83 @@
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+/* Hallmark · route: custom (tuned) · genre: editorial · macrostructure: Photographic
+ * theme: custom (vibe: "sunlit coastal hospitality, restrained botanical ink, crisp paper")
+ * paper: oklch(98.5% 0.008 125) · accent: oklch(35% 0.12 140) forest-green
+ * display: Newsreader (roman) · body: Be Vietnam Pro · axes: light / roman-serif / chromatic-other
+ * nav: N12 · footer: Ft1 · contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46)
+ * chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57)
+ */
+
+:root {
+  /* Palette — OKLCH only, warm-botanical tinted neutrals, zero pure #000/#fff */
+  --color-paper: oklch(98.5% 0.008 125);
+  --color-paper-2: oklch(95.8% 0.012 132);
+  --color-paper-3: oklch(92.6% 0.022 138);
+  --color-surface: oklch(99.2% 0.006 125);
+  --color-ink: oklch(19% 0.014 145);
+  --color-ink-2: oklch(32% 0.015 145);
+  --color-muted: oklch(45% 0.014 142);
+  --color-rule: oklch(86% 0.014 138);
+  --color-rule-2: oklch(91% 0.010 135);
+
+  --color-accent: oklch(35% 0.12 140);
+  --color-accent-hover: oklch(28% 0.11 140);
+  --color-accent-ink: oklch(98.5% 0.008 125);
+  --color-focus: oklch(46% 0.18 140);
+
+  --color-error: oklch(48% 0.19 25);
+  --color-error-bg: oklch(96.5% 0.02 25);
+  --color-error-rule: oklch(82% 0.07 25);
+
+  --color-scrim-top: oklch(98.5% 0.008 125 / 0.94);
+  --color-scrim-mid: oklch(98.5% 0.008 125 / 0.32);
+  --color-scrim-end: oklch(19% 0.014 145 / 0.14);
+  --color-shadow-tint: oklch(19% 0.014 145 / 0.10);
+
+  /* Typography — 2-face pairing (Roman Serif Display + Vietnamese Sans Body) */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  /* Scale — 1.25 major third */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.125rem;
+  --text-display: clamp(1.95rem, 3.4vw + 0.75rem, 3.1rem);
+
+  /* Spacing — strict 4pt scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+
+  /* Radii & Hairlines */
+  --radius-sm: 0.5rem;
+  --radius-input: 0.625rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --rule-hairline: 1px;
+
+  /* Motion — three named easings, zero bounce */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+
+  /* Layout & Z-layers */
+  --banner-h: 36px;
+  --bar-h: 68px;
+  --control-h: 48px;
+  --z-sticky: 200;
+  --z-dropdown: 350;
+  --z-sticky-nav: 500;
+}
